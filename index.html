@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal profile and portfolio website">
+  <title>My Personal Profile</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="logo" href="#home">MyProfile<span>.</span></a>
+      <button class="menu-button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">HELLO, I'M</p>
+        <h1>Your Name</h1>
+        <h2>Student · Aspiring Web Developer</h2>
+        <p class="intro">I enjoy learning new technologies and building useful, simple and creative digital experiences.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects">View My Projects</a>
+          <a class="button secondary" href="#contact">Contact Me</a>
+        </div>
+      </div>
+      <div class="profile-art" role="img" aria-label="Decorative profile initials">
+        <div class="avatar">YN</div>
+        <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
+        <span class="spark spark-one">✦</span><span class="spark spark-two">✧</span>
+      </div>
+    </section>
+
+    <section class="section container" id="about">
+      <p class="eyebrow">GET TO KNOW ME</p>
+      <h2 class="section-title">About Me</h2>
+      <div class="about-card">
+        <p>Hi! I'm <strong>Your Name</strong>, a student interested in technology, programming and web development. I like solving problems, working on projects and continuously improving my skills.</p>
+        <p>My goal is to become a skilled developer and create applications that make everyday tasks easier.</p>
+      </div>
+    </section>
+
+    <section class="section container" id="skills">
+      <p class="eyebrow">WHAT I KNOW</p>
+      <h2 class="section-title">My Skills</h2>
+      <div class="skill-grid">
+        <div class="skill-card"><span>HTML5</span><div class="skill-track"><i style="width:88%"></i></div></div>
+        <div class="skill-card"><span>CSS3</span><div class="skill-track"><i style="width:82%"></i></div></div>
+        <div class="skill-card"><span>Python</span><div class="skill-track"><i style="width:72%"></i></div></div>
+        <div class="skill-card"><span>JavaScript</span><div class="skill-track"><i style="width:60%"></i></div></div>
+      </div>
+      <p class="hint">Tip: Change the skill names and progress widths to match your own skills.</p>
+    </section>
+
+    <section class="section container" id="projects">
+      <p class="eyebrow">WHAT I'VE BUILT</p>
+      <h2 class="section-title">My Projects</h2>
+      <div class="project-grid">
+        <article class="project-card">
+          <div class="project-number">01</div>
+          <h3>Personal Profile Website</h3>
+          <p>A responsive website created using semantic HTML and CSS to introduce myself and showcase my work.</p>
+          <span class="tag">HTML · CSS</span>
+        </article>
+        <article class="project-card">
+          <div class="project-number">02</div>
+          <h3>House Price Prediction</h3>
+          <p>A machine-learning project that explores property features and predicts house prices from a dataset.</p>
+          <span class="tag">Python · Machine Learning</span>
+        </article>
+        <article class="project-card">
+          <div class="project-number">03</div>
+          <h3>New Project</h3>
+          <p>Add a short description of another project, what it does and the technologies you used.</p>
+          <span class="tag">Your technology</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" id="contact">
+      <p class="eyebrow">LET'S CONNECT</p>
+      <h2 class="section-title">Contact Me</h2>
+      <div class="contact-card">
+        <p>Have a question or want to connect? You can reach me using the details below.</p>
+        <a href="mailto:your.email@example.com">your.email@example.com</a>
+        <div class="social-links">
+          <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Your Name. Made with HTML & CSS.</p>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const menuButton = document.querySelector(".menu-button");
+    const navLinks = document.querySelector(".nav-links");
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+    }));
+  </script>
+</body>
+</html>
